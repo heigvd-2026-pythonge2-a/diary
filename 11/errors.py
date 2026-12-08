@@ -1,8 +1,11 @@
 
+class CannotCreateFileError(SystemError):
+    ...
+
 
 def create_file(name):
     ...
-    raise AttributeError("le fichier peut pas etre créé")
+    raise CannotCreateFileError("le fichier peut pas etre créé")
 
 def store(name, data):
     error = create_file(name)
@@ -13,6 +16,6 @@ def store(name, data):
 def process():
     try:
         store("toto", [1,2,3])
-    except e:
+    except CannotCreateFileError as e:
         ...
     
